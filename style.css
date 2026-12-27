@@ -1008,8 +1008,12 @@ footer {
         height: 64px;
     }
 
-    .header-titles h1 {
-        font-size: 1.4rem;
+    .identity-name {
+        font-size: 1.6rem;
+    }
+    
+    .identity-alias {
+        font-size: 0.75em;
     }
 
     /* Dashboard */
@@ -1084,9 +1088,13 @@ footer {
         font-size: 1.2rem;
     }
 }
+/* ===== IDENTITY ===== */
+
 .identity-name {
     margin: 0;
-    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    font-weight: 700;
     line-height: 1.3;
     letter-spacing: -0.03em;
 }
