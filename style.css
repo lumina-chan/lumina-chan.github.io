@@ -3,6 +3,7 @@
 /* ===== CRIMSON NOIR ===== */
 
 :root {
+    color-scheme: dark;
     --bg: #100b0b;
     --surface: #211111;
     --surface-hover: #321919;
@@ -21,6 +22,7 @@
 /* ===== CUSTOM LIGHT MODE ===== */
 
 body.light-mode {
+    color-scheme: light;
     --bg: #fbffde;
     --surface: #d9d59a;
     --surface-hover: #c9c486;
