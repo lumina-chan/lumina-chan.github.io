@@ -997,24 +997,29 @@ footer {
 
     /* Profile */
 
-    .header-profile {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
+    /* ===== MOBILE PROFILE ===== */
 
-    .profile-pic {
-        width: 64px;
-        height: 64px;
-    }
+.header-profile {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
 
-    .identity-name {
-        font-size: 1.6rem;
-    }
-    
-    .identity-alias {
-        font-size: 0.75em;
-    }
+.profile-pic {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.identity-name {
+    font-size: clamp(1.1rem, 4.5vw, 1.6rem);
+    margin: 0;
+}
+
+.identity-alias {
+    display: block;
+    font-size: 0.75em;
+}
 
     /* Dashboard */
 
