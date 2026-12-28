@@ -26,15 +26,20 @@
     /* Borders */
     --border: #652b2e;
     --radius: 8px;
+    --radius-lg: 12px;
 
-    /* Typography system */
+    /* Fonts */
     --font-main: "Courier New", Courier, monospace;
     --font-serif: Georgia, "Times New Roman", serif;
 
     /* Layout */
     --nav-height: 72px;
     --page-width: 1040px;
-    --page-gutter: 24px;
+    --page-gutter: clamp(24px, 6vw, 80px);
+
+    /* Dashboard */
+    --widget-gap: 16px;
+    --widget-padding: 16px;
 }
 
 
@@ -43,18 +48,15 @@
 body.light-mode {
     color-scheme: light;
 
-    /* Backgrounds */
     --bg: #f8f2d8;
     --surface: #d9d59a;
     --surface-hover: #c9c486;
 
-    /* Typography */
     --text: #34280a;
     --muted: #695e24;
     --accent: #463f1b;
     --highlight: #534d07;
 
-    /* Borders */
     --border: #938749;
 }
 
@@ -76,7 +78,7 @@ html {
 body {
     margin: 0;
 
-    background-color: var(--bg);
+    background: var(--bg);
     color: var(--text);
 
     font-family: var(--font-main);
@@ -89,6 +91,7 @@ body {
 }
 
 img {
+    display: block;
     max-width: 100%;
 }
 
@@ -117,16 +120,22 @@ button:focus-visible {
    03. GLOBAL LAYOUT
    ================================================== */
 
-main {
-    width: 100%;
+main,
+footer {
+    width: calc(100% - var(--page-gutter) * 2);
     max-width: var(--page-width);
 
-    margin: 40px auto;
-    padding: 0 var(--page-gutter);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+main {
+    margin-top: 48px;
+    margin-bottom: 48px;
 }
 
 section {
-    margin-bottom: 32px;
+    margin-bottom: 36px;
 }
 
 
@@ -136,7 +145,8 @@ section {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
     line-height: 1.3;
 }
 
@@ -182,23 +192,24 @@ header {
 }
 
 nav {
-    width: 100%;
-    max-width: 1200px;
+    width: calc(100% - var(--page-gutter) * 2);
+    max-width: var(--page-width);
     min-height: var(--nav-height);
 
     margin: 0 auto;
-    padding: 12px var(--page-gutter);
+    padding: 10px 0;
 
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
-    gap: 20px;
+    gap: 16px;
 }
 
 nav a {
+    padding: 6px 10px;
+
     color: var(--muted);
 
-    padding: 6px 10px;
     border-radius: 6px;
 
     white-space: nowrap;
@@ -259,6 +270,8 @@ nav a.active {
     display: flex;
     align-items: center;
     gap: 24px;
+
+    margin-bottom: 28px;
 }
 
 .profile-pic {
@@ -325,7 +338,30 @@ body.light-mode .pfp-light {
 
 
 /* ==================================================
-   07. MOOD GALLERY | 16:9
+   07. HOME INTRODUCTION
+   ================================================== */
+
+.home-intro {
+    margin-bottom: 36px;
+}
+
+.home-intro h4 {
+    margin: 0 0 20px;
+
+    color: var(--accent);
+
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: italic;
+}
+
+.home-intro p {
+    margin: 0 0 16px;
+}
+
+
+/* ==================================================
+   08. MOOD GALLERY | 16:9
    ================================================== */
 
 .mood-gallery {
@@ -337,15 +373,14 @@ body.light-mode .pfp-light {
     overflow: hidden;
 
     background: var(--bg);
+
     border: 1px solid var(--border);
     border-radius: var(--radius);
 
-    margin-bottom: 28px;
+    margin: 32px 0;
 }
 
 #mood-image {
-    display: block;
-
     width: 100%;
     height: 100%;
 
@@ -374,6 +409,8 @@ body.light-mode .pfp-light {
 }
 
 .gallery-controls button {
+    padding: 0;
+
     background: transparent;
     color: inherit;
 
@@ -388,7 +425,7 @@ body.light-mode .pfp-light {
 
 
 /* ==================================================
-   08. SHARED CARDS
+   09. SHARED CARDS
    ================================================== */
 
 .card {
@@ -408,45 +445,64 @@ body.light-mode .pfp-light {
 
 
 /* ==================================================
-   09. CURRENTLY DASHBOARD
+   10. CURRENTLY DASHBOARD
    ================================================== */
+
+/*
+   DESKTOP:
+
+   ┌──────────────┬──────────────┬──────────────┐
+   │ Listening    │              │              │
+   ├──────────────┤ Working on   │ Calendar     │
+   │ Watching     │              │              │
+   └──────────────┴──────────────┴──────────────┘
+
+   MOBILE:
+   All widgets stack vertically.
+*/
 
 .currently-grid {
     display: grid;
 
     grid-template-columns:
         minmax(0, 1.2fr)
-        minmax(0, 1.1fr)
-        minmax(0, 0.9fr);
+        minmax(0, 1fr)
+        minmax(0, 0.95fr);
 
     align-items: start;
-    gap: 14px;
+    gap: var(--widget-gap);
 
-    max-width: 900px;
-    margin: 28px auto;
+    width: 100%;
+
+    margin: 36px auto;
 }
+
+
+/* ===== MEDIA COLUMN ===== */
 
 .media-column {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--widget-gap);
 
     min-width: 0;
 }
 
 
-/* ===== SHARED WIDGETS ===== */
+/* ===== SHARED WIDGET CONTAINERS ===== */
 
 .mini-player,
 .working-widget,
 .mini-calendar {
+    width: 100%;
     min-width: 0;
-    padding: 12px;
+
+    padding: var(--widget-padding);
 
     background: var(--surface);
 
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
 
     transition:
         background 0.25s ease,
@@ -460,29 +516,37 @@ body.light-mode .pfp-light {
 }
 
 
-/* ===== WIDGET TYPOGRAPHY ===== */
+/* ===== WIDGET LABELS ===== */
 
 .widget-label {
     display: block;
-    margin-bottom: 8px;
+
+    margin: 0 0 12px;
 
     color: var(--muted);
 
     font-family: var(--font-serif);
+    font-size: 0.9rem;
     font-style: italic;
-    font-size: 0.85rem;
+    line-height: 1.4;
 }
+
+
+/* ===== MEDIA TYPOGRAPHY ===== */
 
 .media-title {
     color: var(--text);
 
-    font-size: 0.9rem;
-    font-weight: bold;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
 }
 
 .media-subtitle {
     color: var(--muted);
-    font-size: 0.75rem;
+
+    font-size: 0.8rem;
+    line-height: 1.4;
 }
 
 
@@ -493,9 +557,10 @@ body.light-mode .pfp-light {
 
     width: 100%;
     max-width: 100%;
+    height: 152px;
 
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--radius);
 }
 
 
@@ -505,15 +570,17 @@ body.light-mode .pfp-light {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 12px;
 
-    padding: 10px;
+    width: 100%;
+
+    padding: 12px;
 
     background: var(--bg);
     color: var(--text);
 
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius);
 
     text-decoration: none;
 
@@ -530,7 +597,7 @@ body.light-mode .pfp-light {
 .watch-info {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
 
     min-width: 0;
 }
@@ -545,6 +612,8 @@ body.light-mode .pfp-light {
 }
 
 .watch-arrow {
+    flex-shrink: 0;
+
     color: var(--accent);
 }
 
@@ -560,39 +629,38 @@ body.light-mode .pfp-light {
 }
 
 .working-widget img {
-    display: block;
-
     width: 100%;
     aspect-ratio: 1 / 1;
 
     object-fit: cover;
-    border-radius: 8px;
+
+    border-radius: var(--radius);
 }
 
 .working-widget p {
-    margin: 8px 0 0;
+    margin: 12px 0 0;
 
     color: var(--accent);
 
     font-family: var(--font-serif);
-    font-style: italic;
     font-size: 1rem;
+    font-style: italic;
 }
 
 
 /* ===== MINI CALENDAR ===== */
 
 .mini-calendar {
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .calendar-header {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 
     color: var(--accent);
 
     text-align: center;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .calendar-grid {
@@ -607,15 +675,15 @@ body.light-mode .pfp-light {
     display: grid;
     place-items: center;
 
-    aspect-ratio: 1 / 1;
     min-width: 0;
+    aspect-ratio: 1 / 1;
 }
 
 .calendar-day {
     color: var(--muted);
 
-    font-size: 0.7rem;
-    font-weight: bold;
+    font-size: 0.75rem;
+    font-weight: 700;
 }
 
 .calendar-grid .today {
@@ -623,12 +691,13 @@ body.light-mode .pfp-light {
     color: var(--bg);
 
     border-radius: 50%;
-    font-weight: bold;
+
+    font-weight: 700;
 }
 
 
 /* ==================================================
-   10. PROJECT ARCHIVE
+   11. PROJECT ARCHIVE
    ================================================== */
 
 .project-section {
@@ -703,7 +772,7 @@ body.light-mode .pfp-light {
 
 
 /* ==================================================
-   11. ABOUT PAGE
+   12. ABOUT PAGE
    ================================================== */
 
 .about-page {
@@ -739,7 +808,7 @@ body.light-mode .pfp-light {
 
 
 /* ==================================================
-   12. LINKS PAGE
+   13. LINKS PAGE
    ================================================== */
 
 .links-page {
@@ -784,7 +853,7 @@ body.light-mode .pfp-light {
 
 .link-name {
     font-size: 1.2rem;
-    font-weight: bold;
+    font-weight: 700;
 }
 
 .link-desc {
@@ -801,7 +870,7 @@ body.light-mode .pfp-light {
 
 
 /* ==================================================
-   13. SPOTIFY PLAYLIST
+   14. SPOTIFY PLAYLIST
    ================================================== */
 
 .playlist-embed {
@@ -816,14 +885,15 @@ body.light-mode .pfp-light {
     display: block;
 
     width: 100%;
+    max-width: 100%;
 
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
 }
 
 
 /* ==================================================
-   14. NOTES ARCHIVE
+   15. NOTES ARCHIVE
    ================================================== */
 
 .notes-page {
@@ -874,7 +944,7 @@ body.light-mode .pfp-light {
 
 
 /* ==================================================
-   15. INDIVIDUAL WRITEUP
+   16. INDIVIDUAL WRITEUP
    ================================================== */
 
 .writeup-page {
@@ -1047,7 +1117,7 @@ body.light-mode .pfp-light {
 .writeup-author {
     color: var(--accent);
 
-    font-weight: bold;
+    font-weight: 700;
     text-decoration: none;
 
     transition: color 0.3s ease;
@@ -1060,7 +1130,7 @@ body.light-mode .pfp-light {
 
 
 /* ==================================================
-   16. INTEREST BOXES
+   17. INTEREST BOXES
    ================================================== */
 
 .interest-box {
@@ -1103,20 +1173,19 @@ body.light-mode .pfp-light {
 
 
 /* ==================================================
-   17. FOOTER
+   18. FOOTER
    ================================================== */
 
 footer {
-    width: 100%;
-    max-width: var(--page-width);
-
-    margin: 40px auto 0;
-    padding: 20px var(--page-gutter);
+    margin-top: 48px;
+    padding: 24px 0;
 
     border-top: 1px solid var(--border);
 }
 
 .footer-credit {
+    margin: 0;
+
     color: var(--muted);
 
     font-size: 0.85rem;
@@ -1125,25 +1194,31 @@ footer {
 
 
 /* ==================================================
-   18. RESPONSIVE DESIGN
+   19. RESPONSIVE DESIGN
    ================================================== */
 
 
-/* ===== TABLET | 601px - 900px ===== */
+/* ===== TABLET | UP TO 900px ===== */
 
 @media screen and (max-width: 900px) {
 
-    .currently-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    :root {
+        --page-gutter: 32px;
+        --widget-gap: 14px;
+        --widget-padding: 14px;
+    }
 
-        max-width: 580px;
+    .currently-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
     }
 
     .mini-calendar {
         grid-column: 1 / -1;
-        justify-self: center;
 
-        width: min(220px, 100%);
+        width: min(320px, 100%);
+
+        justify-self: center;
     }
 
 }
@@ -1153,14 +1228,13 @@ footer {
 
 @media screen and (max-width: 600px) {
 
-    /* ----- Mobile design tokens ----- */
-
     :root {
         --nav-height: 56px;
-        --page-gutter: 18px;
-    }
+        --page-gutter: 22px;
 
-    /* ----- Global ----- */
+        --widget-gap: 14px;
+        --widget-padding: 14px;
+    }
 
     body {
         font-size: 16px;
@@ -1168,21 +1242,26 @@ footer {
     }
 
     main {
-        margin: 24px auto;
+        margin-top: 28px;
+        margin-bottom: 28px;
     }
+
+    section {
+        margin-bottom: 28px;
+    }
+
 
     /* ----- Navigation ----- */
 
     nav {
-        flex-wrap: nowrap;
         justify-content: space-between;
 
         gap: 4px;
-        padding: 8px var(--page-gutter);
+        padding: 8px 0;
     }
 
     nav a {
-        padding: 6px 4px;
+        padding: 6px 3px;
 
         font-size: clamp(0.7rem, 2.8vw, 0.9rem);
         white-space: nowrap;
@@ -1193,13 +1272,16 @@ footer {
         height: 32px;
 
         margin-left: 0;
+
         font-size: 1rem;
     }
+
 
     /* ----- Profile ----- */
 
     .header-profile {
-        gap: 12px;
+        gap: 14px;
+        margin-bottom: 22px;
     }
 
     .profile-pic {
@@ -1216,10 +1298,56 @@ footer {
         font-size: 0.75em;
     }
 
-    /* ----- Mood gallery ----- */
+
+    /* ----- Currently Dashboard ----- */
+
+    .currently-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: var(--widget-gap);
+
+        width: 100%;
+        max-width: none;
+
+        margin: 28px auto;
+    }
+
+    .media-column {
+        width: 100%;
+        gap: var(--widget-gap);
+    }
+
+    .mini-player,
+    .working-widget,
+    .mini-calendar {
+        width: 100%;
+    }
+
+    .working-widget img {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .mini-calendar {
+        grid-column: auto;
+
+        width: 100%;
+        justify-self: stretch;
+    }
+
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-grid span {
+        font-size: 0.85rem;
+    }
+
+
+    /* ----- Mood Gallery ----- */
 
     .mood-gallery {
-        margin-bottom: 18px;
+        margin: 24px 0;
     }
 
     .gallery-controls {
@@ -1236,29 +1364,8 @@ footer {
         font-size: 0.9rem;
     }
 
-    /* ----- Currently dashboard ----- */
 
-    .currently-grid {
-        grid-template-columns: minmax(0, 1fr);
-
-        gap: 12px;
-
-        max-width: 400px;
-        margin: 20px auto;
-    }
-
-    .working-widget img {
-        max-width: 240px;
-    }
-
-    .mini-calendar {
-        grid-column: auto;
-        justify-self: center;
-
-        width: min(220px, 100%);
-    }
-
-    /* ----- About page ----- */
+    /* ----- About Page ----- */
 
     .about-page {
         margin: 2rem auto;
@@ -1269,7 +1376,8 @@ footer {
         line-height: 1.7;
     }
 
-    /* ----- Links page ----- */
+
+    /* ----- Links Page ----- */
 
     .links-page {
         margin: 2rem auto;
@@ -1279,7 +1387,8 @@ footer {
         padding: 1rem 1.25rem;
     }
 
-    /* ----- Notes archive ----- */
+
+    /* ----- Notes Archive ----- */
 
     .notes-page {
         margin: 2rem auto;
@@ -1289,7 +1398,8 @@ footer {
         font-size: 1.25rem;
     }
 
-    /* ----- Individual writeup ----- */
+
+    /* ----- Individual Writeup ----- */
 
     .writeup-page {
         margin: 2rem auto;
@@ -1312,11 +1422,13 @@ footer {
         padding: 0.8rem 1rem;
     }
 
-    /* ----- Project archive ----- */
+
+    /* ----- Project Archive ----- */
 
     .project-card {
         padding: 1.2rem;
     }
+
 
     /* ----- Footer ----- */
 
@@ -1332,7 +1444,8 @@ footer {
 @media screen and (max-width: 380px) {
 
     :root {
-        --page-gutter: 12px;
+        --page-gutter: 14px;
+        --widget-padding: 12px;
     }
 
     nav {
@@ -1366,7 +1479,7 @@ footer {
 
 
 /* ==================================================
-   19. ACCESSIBILITY | REDUCED MOTION
+   20. ACCESSIBILITY | REDUCED MOTION
    ================================================== */
 
 @media (prefers-reduced-motion: reduce) {
