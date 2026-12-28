@@ -1,43 +1,71 @@
-/* ===== ENTICING ABYSS | DESIGN SYSTEM ===== */
+/* ==================================================
+   ENTICING ABYSS | DESIGN SYSTEM
+   ================================================== */
 
-/* ===== CRIMSON NOIR ===== */
+
+/* ==================================================
+   01. DESIGN TOKENS
+   ================================================== */
+
+/* ===== CRIMSON NOIR | DARK MODE ===== */
 
 :root {
     color-scheme: dark;
+
+    /* Backgrounds */
     --bg: #100b0b;
     --surface: #211111;
     --surface-hover: #321919;
 
+    /* Typography */
     --text: #f1ddd3;
     --muted: #b69b96;
     --accent: #e5a39b;
     --highlight: #ff595e;
 
+    /* Borders */
     --border: #652b2e;
-
     --radius: 8px;
+
+    /* Typography system */
+    --font-main: "Courier New", Courier, monospace;
+    --font-serif: Georgia, "Times New Roman", serif;
+
+    /* Layout */
     --nav-height: 72px;
+    --page-width: 1040px;
+    --page-gutter: 24px;
 }
 
-/* ===== CUSTOM LIGHT MODE ===== */
+
+/* ===== PARCHMENT | LIGHT MODE ===== */
 
 body.light-mode {
     color-scheme: light;
+
+    /* Backgrounds */
     --bg: #f8f2d8;
     --surface: #d9d59a;
     --surface-hover: #c9c486;
 
+    /* Typography */
     --text: #34280a;
     --muted: #695e24;
     --accent: #463f1b;
     --highlight: #534d07;
 
+    /* Borders */
     --border: #938749;
 }
 
-/* ===== GLOBAL ===== */
 
-* {
+/* ==================================================
+   02. GLOBAL RESET
+   ================================================== */
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -51,12 +79,17 @@ body {
     background-color: var(--bg);
     color: var(--text);
 
-    font-family: "Courier New", Courier, monospace;
+    font-family: var(--font-main);
+    font-size: 16px;
     line-height: 1.7;
 
     transition:
         background-color 0.25s ease,
         color 0.25s ease;
+}
+
+img {
+    max-width: 100%;
 }
 
 button {
@@ -79,103 +112,47 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
-/* ===== NAVIGATION ===== */
 
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-}
-
-nav {
-    max-width: 1200px;
-    min-height: var(--nav-height);
-    margin: auto;
-    padding: 12px 24px;
-
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: var(--muted);
-    padding: 6px 10px;
-    border-radius: 6px;
-
-    transition: background 0.2s ease;
-}
-
-nav a:hover {
-    color: var(--text);
-    background: var(--surface);
-}
-
-nav a.active {
-    color: var(--highlight);
-    background: var(--surface);
-}
-
-/* ===== THEME BUTTON ===== */
-
-.theme-toggle {
-    margin-left: auto;
-
-    background: var(--surface);
-    color: var(--accent);
-
-    border: 1px solid var(--border);
-    border-radius: 50%;
-
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-
-    font-size: 1.3rem;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    transition: background 0.2s ease;
-}
-
-.theme-toggle:hover {
-    background: var(--surface-hover);
-}
-
-/* ===== MAIN CONTENT ===== */
+/* ==================================================
+   03. GLOBAL LAYOUT
+   ================================================== */
 
 main {
     width: 100%;
-    max-width: 1040px;
+    max-width: var(--page-width);
 
     margin: 40px auto;
-    padding: 0 24px;
+    padding: 0 var(--page-gutter);
 }
 
-/* ===== TYPOGRAPHY ===== */
+section {
+    margin-bottom: 32px;
+}
 
-h1, h2, h3 {
+
+/* ==================================================
+   04. GLOBAL TYPOGRAPHY
+   ================================================== */
+
+h1,
+h2,
+h3 {
     line-height: 1.3;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
 }
 
 h2 {
     margin-top: 40px;
     padding-bottom: 8px;
+
     border-bottom: 1px dashed var(--border);
 }
 
 h3 {
     color: var(--accent);
-}
-
-section {
-    margin-bottom: 32px;
 }
 
 p {
@@ -190,63 +167,93 @@ li {
     margin-bottom: 8px;
 }
 
-/* ===== MOOD GALLERY | 16:9 ===== */
 
-.mood-gallery {
-    position: relative;
+/* ==================================================
+   05. HEADER & NAVIGATION
+   ================================================== */
 
-    width: 100%;
-    aspect-ratio: 16 / 9;
-
-    overflow: hidden;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
 
     background: var(--bg);
-    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
 }
 
-#mood-image {
-    display: block;
-
+nav {
     width: 100%;
-    height: 100%;
+    max-width: 1200px;
+    min-height: var(--nav-height);
 
-    object-fit: contain;
-    object-position: center;
-}
-
-/* ===== GALLERY CONTROLS ===== */
-
-.gallery-controls {
-    position: absolute;
-    bottom: 12px;
-    right: 12px;
+    margin: 0 auto;
+    padding: 12px var(--page-gutter);
 
     display: flex;
     align-items: center;
-    gap: 12px;
-
-    background: rgba(11, 16, 32, 0.85);
-    color: #f5e8de;
-
-    padding: 5px 12px;
-    border-radius: 20px;
+    flex-wrap: nowrap;
+    gap: 20px;
 }
 
-.gallery-controls button {
-    background: transparent;
-    color: inherit;
-    border: none;
+nav a {
+    color: var(--muted);
 
-    font-size: 1.2rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+
+    white-space: nowrap;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
 }
 
-.gallery-controls button:hover {
-    color: #ede19d;
+nav a:hover {
+    color: var(--text);
+    background: var(--surface);
 }
 
-/* ===== PROFILE ===== */
+nav a.active {
+    color: var(--highlight);
+    background: var(--surface);
+}
+
+
+/* ===== THEME TOGGLE ===== */
+
+.theme-toggle {
+    margin-left: auto;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface);
+    color: var(--accent);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    font-size: 1.3rem;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+
+/* ==================================================
+   06. PROFILE & IDENTITY
+   ================================================== */
 
 .header-profile {
     display: flex;
@@ -257,18 +264,52 @@ li {
 .profile-pic {
     width: 90px;
     height: 90px;
+    flex-shrink: 0;
 
-    border-radius: 50%;
     object-fit: cover;
 
     border: 2px solid var(--border);
+    border-radius: 50%;
+}
+
+.header-titles {
+    min-width: 0;
 }
 
 .header-titles h1 {
     margin: 0;
 }
 
-/* PFP changes with theme */
+
+/* ===== IDENTITY NAME ===== */
+
+.identity-name {
+    margin: 0;
+
+    font-size: clamp(1.5rem, 5vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+
+/* ===== IDENTITY ALIAS ===== */
+
+.identity-alias {
+    display: block;
+    margin-top: 6px;
+
+    color: var(--accent);
+
+    font-size: 0.65em;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+
+/* ===== THEME-DEPENDENT PROFILE PICTURE ===== */
 
 .pfp-light {
     display: none;
@@ -282,14 +323,82 @@ body.light-mode .pfp-light {
     display: block;
 }
 
-/* ===== OPTIONAL CARDS ===== */
 
-.card {
-    background: var(--surface);
+/* ==================================================
+   07. MOOD GALLERY | 16:9
+   ================================================== */
+
+.mood-gallery {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius);
 
+    margin-bottom: 28px;
+}
+
+#mood-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* ===== GALLERY CONTROLS ===== */
+
+.gallery-controls {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 5px 12px;
+
+    background: rgba(11, 16, 32, 0.85);
+    color: #f5e8de;
+
+    border-radius: 20px;
+}
+
+.gallery-controls button {
+    background: transparent;
+    color: inherit;
+
+    border: none;
+
+    font-size: 1.2rem;
+}
+
+.gallery-controls button:hover {
+    color: #ede19d;
+}
+
+
+/* ==================================================
+   08. SHARED CARDS
+   ================================================== */
+
+.card {
     padding: 20px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
     transition: background 0.2s ease;
 }
 
@@ -297,7 +406,10 @@ body.light-mode .pfp-light {
     background: var(--surface-hover);
 }
 
-/* ===== CURRENTLY DASHBOARD ===== */
+
+/* ==================================================
+   09. CURRENTLY DASHBOARD
+   ================================================== */
 
 .currently-grid {
     display: grid;
@@ -322,6 +434,7 @@ body.light-mode .pfp-light {
     min-width: 0;
 }
 
+
 /* ===== SHARED WIDGETS ===== */
 
 .mini-player,
@@ -331,6 +444,7 @@ body.light-mode .pfp-light {
     padding: 12px;
 
     background: var(--surface);
+
     border: 1px solid var(--border);
     border-radius: 12px;
 
@@ -345,31 +459,34 @@ body.light-mode .pfp-light {
     border-color: var(--accent);
 }
 
+
 /* ===== WIDGET TYPOGRAPHY ===== */
 
 .widget-label {
     display: block;
     margin-bottom: 8px;
 
-    font-family: Georgia, serif;
+    color: var(--muted);
+
+    font-family: var(--font-serif);
     font-style: italic;
     font-size: 0.85rem;
-
-    color: var(--muted);
 }
 
 .media-title {
+    color: var(--text);
+
     font-size: 0.9rem;
     font-weight: bold;
-    color: var(--text);
 }
 
 .media-subtitle {
-    font-size: 0.75rem;
     color: var(--muted);
+    font-size: 0.75rem;
 }
 
-/* ===== SPOTIFY PLAYER ===== */
+
+/* ===== SPOTIFY MINI PLAYER ===== */
 
 .mini-player iframe {
     display: block;
@@ -380,6 +497,7 @@ body.light-mode .pfp-light {
     border: 0;
     border-radius: 8px;
 }
+
 
 /* ===== WATCHING CARD ===== */
 
@@ -392,10 +510,11 @@ body.light-mode .pfp-light {
     padding: 10px;
 
     background: var(--bg);
+    color: var(--text);
+
     border: 1px solid var(--border);
     border-radius: 8px;
 
-    color: var(--text);
     text-decoration: none;
 
     transition:
@@ -412,6 +531,7 @@ body.light-mode .pfp-light {
     display: flex;
     flex-direction: column;
     gap: 2px;
+
     min-width: 0;
 }
 
@@ -428,12 +548,14 @@ body.light-mode .pfp-light {
     color: var(--accent);
 }
 
+
 /* ===== CURRENTLY WORKING ON ===== */
 
 .working-widget {
     display: flex;
     flex-direction: column;
     align-items: center;
+
     text-align: center;
 }
 
@@ -450,12 +572,13 @@ body.light-mode .pfp-light {
 .working-widget p {
     margin: 8px 0 0;
 
-    font-family: Georgia, serif;
+    color: var(--accent);
+
+    font-family: var(--font-serif);
     font-style: italic;
     font-size: 1rem;
-
-    color: var(--accent);
 }
+
 
 /* ===== MINI CALENDAR ===== */
 
@@ -466,9 +589,10 @@ body.light-mode .pfp-light {
 .calendar-header {
     margin-bottom: 10px;
 
+    color: var(--accent);
+
     text-align: center;
     font-weight: bold;
-    color: var(--accent);
 }
 
 .calendar-grid {
@@ -488,8 +612,9 @@ body.light-mode .pfp-light {
 }
 
 .calendar-day {
-    font-size: 0.7rem;
     color: var(--muted);
+
+    font-size: 0.7rem;
     font-weight: bold;
 }
 
@@ -501,7 +626,10 @@ body.light-mode .pfp-light {
     font-weight: bold;
 }
 
-/* ===== PROJECT ARCHIVE ===== */
+
+/* ==================================================
+   10. PROJECT ARCHIVE
+   ================================================== */
 
 .project-section {
     margin: 3rem 0;
@@ -509,20 +637,22 @@ body.light-mode .pfp-light {
 
 .project-section h2 {
     color: var(--accent);
-    border-bottom: 1px solid var(--border);
+
     padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .project-card {
     position: relative;
 
+    margin: 1.2rem 0;
+    padding: 1.5rem;
+
     background: var(--surface);
+
     border: 1px solid var(--border);
     border-left: 4px solid var(--highlight);
     border-radius: 6px;
-
-    padding: 1.5rem;
-    margin: 1.2rem 0;
 
     transition:
         transform 0.25s ease,
@@ -536,7 +666,8 @@ body.light-mode .pfp-light {
 
 .project-number {
     color: var(--muted);
-    font-family: monospace;
+
+    font-family: var(--font-main);
     font-size: 0.85rem;
     letter-spacing: 2px;
 }
@@ -564,17 +695,20 @@ body.light-mode .pfp-light {
     display: inline-block;
 
     color: var(--muted);
-    font-family: monospace;
+
+    font-family: var(--font-main);
     font-size: 0.8rem;
     letter-spacing: 0.5px;
 }
 
-/* ===== ABOUT PAGE ===== */
+
+/* ==================================================
+   11. ABOUT PAGE
+   ================================================== */
 
 .about-page {
     max-width: 70ch;
     margin: 3rem auto;
-    padding: 0 1.25rem;
 }
 
 .about-page h1 {
@@ -583,9 +717,10 @@ body.light-mode .pfp-light {
 }
 
 .about-page p {
+    margin: 0 0 1.4rem;
+
     font-size: 1.05rem;
     line-height: 1.8;
-    margin: 0 0 1.4rem;
 }
 
 .about-page strong {
@@ -594,24 +729,29 @@ body.light-mode .pfp-light {
 }
 
 .about-page .about-pause {
+    margin: -0.5rem 0 2rem;
+
+    color: var(--highlight);
+
     font-size: 1.6rem;
     font-weight: 700;
-    color: var(--highlight);
-    margin: -0.5rem 0 2rem;
 }
 
-/* ===== LINKS PAGE ===== */
+
+/* ==================================================
+   12. LINKS PAGE
+   ================================================== */
 
 .links-page {
     max-width: 650px;
     margin: 3rem auto;
-    padding: 0 1.25rem;
 }
 
 .link-list {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+
     margin: 2rem 0;
 }
 
@@ -623,11 +763,12 @@ body.light-mode .pfp-light {
     padding: 1.25rem 1.5rem;
 
     background: var(--surface);
+    color: var(--text);
+
     border: 1px solid var(--border);
     border-left: 3px solid var(--highlight);
     border-radius: 6px;
 
-    color: var(--text);
     text-decoration: none;
 
     transition:
@@ -647,17 +788,21 @@ body.light-mode .pfp-light {
 }
 
 .link-desc {
-    font-size: 0.95rem;
     color: var(--muted);
+    font-size: 0.95rem;
 }
 
 .links-footer {
+    margin-top: 2rem;
+
     color: var(--muted);
     font-style: italic;
-    margin-top: 2rem;
 }
 
-/* ===== SPOTIFY PLAYLIST ===== */
+
+/* ==================================================
+   13. SPOTIFY PLAYLIST
+   ================================================== */
 
 .playlist-embed {
     margin: 2.5rem 0;
@@ -669,17 +814,21 @@ body.light-mode .pfp-light {
 
 .playlist-embed iframe {
     display: block;
+
     width: 100%;
+
     border: 0;
     border-radius: 12px;
 }
 
-/* ===== NOTES ARCHIVE ===== */
+
+/* ==================================================
+   14. NOTES ARCHIVE
+   ================================================== */
 
 .notes-page {
     max-width: 75ch;
     margin: 3rem auto;
-    padding: 0 1.25rem;
 }
 
 .note-list {
@@ -690,9 +839,11 @@ body.light-mode .pfp-light {
     display: block;
 
     padding: 1.5rem 0;
-    border-bottom: 1px solid var(--border);
 
     color: var(--text);
+
+    border-bottom: 1px solid var(--border);
+
     text-decoration: none;
 
     transition: padding-left 0.2s ease;
@@ -709,31 +860,38 @@ body.light-mode .pfp-light {
 
 .note-date {
     color: var(--muted);
-    font-family: monospace;
+
+    font-family: var(--font-main);
     font-size: 0.85rem;
 }
 
 .note-tag {
     color: var(--highlight);
-    font-family: monospace;
+
+    font-family: var(--font-main);
     font-size: 0.85rem;
 }
 
-/* ===== INDIVIDUAL WRITEUP ===== */
+
+/* ==================================================
+   15. INDIVIDUAL WRITEUP
+   ================================================== */
 
 .writeup-page {
     max-width: 75ch;
     margin: 3rem auto;
-    padding: 0 1.25rem;
 }
+
 
 /* ===== BACK LINK ===== */
 
 .back-link {
     display: inline-block;
+
+    margin-bottom: 2rem;
+
     color: var(--muted);
     font-size: 0.9rem;
-    margin-bottom: 2rem;
 
     transition:
         color 0.2s ease,
@@ -745,36 +903,42 @@ body.light-mode .pfp-light {
     transform: translateX(-4px);
 }
 
+
 /* ===== WRITEUP HEADER ===== */
 
 .writeup-header {
-    padding-bottom: 1.5rem;
     margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
 
     border-bottom: 1px solid var(--border);
 }
 
 .writeup-header h1 {
+    margin: 0 0 0.5rem;
+
+    color: var(--text);
+
     font-size: clamp(2rem, 5vw, 3rem);
     letter-spacing: -0.04em;
-    color: var(--text);
-    margin: 0 0 0.5rem;
 }
 
 .writeup-subtitle {
-    color: var(--muted);
-    font-style: italic;
-    font-size: 1rem;
     margin: 0 0 1.5rem;
+
+    color: var(--muted);
+
+    font-size: 1rem;
+    font-style: italic;
 }
+
 
 /* ===== WRITEUP METADATA ===== */
 
 .writeup-meta {
     display: flex;
     align-items: center;
-    gap: 1rem;
     flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .writeup-date {
@@ -783,22 +947,25 @@ body.light-mode .pfp-light {
 }
 
 .writeup-tag {
+    padding: 2px 10px;
+
     color: var(--highlight);
     background: var(--surface);
 
     border: 1px solid var(--border);
     border-radius: 4px;
 
-    padding: 2px 10px;
     font-size: 0.8rem;
 }
+
 
 /* ===== WRITEUP BODY ===== */
 
 .writeup-content {
+    color: var(--text);
+
     font-size: 1.05rem;
     line-height: 1.9;
-    color: var(--text);
 }
 
 .writeup-content p {
@@ -806,13 +973,14 @@ body.light-mode .pfp-light {
 }
 
 .writeup-content h2 {
-    font-size: 1.35rem;
-    color: var(--accent);
-
     margin: 3rem 0 1.25rem;
     padding-bottom: 0.6rem;
 
+    color: var(--accent);
+
     border-bottom: 1px dashed var(--border);
+
+    font-size: 1.35rem;
     letter-spacing: -0.02em;
 }
 
@@ -829,17 +997,19 @@ body.light-mode .pfp-light {
     color: var(--highlight);
 }
 
-/* ===== BLOCKQUOTES ===== */
+
+/* ===== WRITEUP BLOCKQUOTES ===== */
 
 .writeup-content blockquote {
     margin: 2rem 0;
     padding: 1rem 1.5rem;
 
-    border-left: 3px solid var(--highlight);
     background: var(--surface);
+    color: var(--accent);
+
+    border-left: 3px solid var(--highlight);
     border-radius: 0 6px 6px 0;
 
-    color: var(--accent);
     font-style: italic;
 }
 
@@ -847,12 +1017,14 @@ body.light-mode .pfp-light {
     margin: 0;
 }
 
+
 /* ===== WRITEUP NAVIGATION ===== */
 
 .writeup-navigation {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
+    gap: 12px;
 
     margin-top: 3rem;
     padding-top: 1.5rem;
@@ -869,10 +1041,15 @@ body.light-mode .pfp-light {
     color: var(--highlight);
 }
 
+
+/* ===== WRITEUP AUTHOR ===== */
+
 .writeup-author {
-    font-weight: bold;
     color: var(--accent);
+
+    font-weight: bold;
     text-decoration: none;
+
     transition: color 0.3s ease;
 }
 
@@ -881,7 +1058,10 @@ body.light-mode .pfp-light {
     text-decoration: underline;
 }
 
-/* ===== INTEREST BOXES ===== */
+
+/* ==================================================
+   16. INTEREST BOXES
+   ================================================== */
 
 .interest-box {
     position: relative;
@@ -892,10 +1072,11 @@ body.light-mode .pfp-light {
     top: 12px;
     right: 18px;
 
-    font-size: 3rem;
-    font-family: Georgia, serif;
     color: var(--accent);
     opacity: 0.35;
+
+    font-family: var(--font-serif);
+    font-size: 3rem;
 
     transition: transform 0.3s ease;
 }
@@ -920,76 +1101,122 @@ body.light-mode .pfp-light {
     );
 }
 
-/* ===== FOOTER ===== */
+
+/* ==================================================
+   17. FOOTER
+   ================================================== */
 
 footer {
-    max-width: 1000px;
+    width: 100%;
+    max-width: var(--page-width);
+
     margin: 40px auto 0;
-    padding: 20px;
+    padding: 20px var(--page-gutter);
 
     border-top: 1px solid var(--border);
 }
 
 .footer-credit {
     color: var(--muted);
+
     font-size: 0.85rem;
     font-style: italic;
 }
 
-/* ===== TABLET / SMALL LAPTOP ===== */
 
-@media (max-width: 900px) {
+/* ==================================================
+   18. RESPONSIVE DESIGN
+   ================================================== */
+
+
+/* ===== TABLET | 601px - 900px ===== */
+
+@media screen and (max-width: 900px) {
 
     .currently-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+
         max-width: 580px;
     }
 
     .mini-calendar {
         grid-column: 1 / -1;
         justify-self: center;
+
         width: min(220px, 100%);
     }
+
 }
 
-/* ===== MOBILE ===== */
+
+/* ===== MOBILE | UP TO 600px ===== */
 
 @media screen and (max-width: 600px) {
 
+    /* ----- Mobile design tokens ----- */
+
+    :root {
+        --nav-height: 56px;
+        --page-gutter: 18px;
+    }
+
+    /* ----- Global ----- */
+
+    body {
+        font-size: 16px;
+        line-height: 1.65;
+    }
+
+    main {
+        margin: 24px auto;
+    }
+
+    /* ----- Navigation ----- */
+
     nav {
-        display: flex;
         flex-wrap: nowrap;
-        align-items: center;
         justify-content: space-between;
 
         gap: 4px;
-        padding: 8px 12px;
-        min-height: 56px;
+        padding: 8px var(--page-gutter);
     }
 
     nav a {
-        font-size: clamp(0.7rem, 2.8vw, 0.9rem);
         padding: 6px 4px;
+
+        font-size: clamp(0.7rem, 2.8vw, 0.9rem);
         white-space: nowrap;
     }
 
     .theme-toggle {
-        width: 30px;
-        height: 30px;
+        width: 32px;
+        height: 32px;
 
         margin-left: 0;
-        flex-shrink: 0;
         font-size: 1rem;
     }
 
-}
+    /* ----- Profile ----- */
 
-    main {
-    width: 100%;
-    margin: 24px auto;
-    padding: 0 18px;
+    .header-profile {
+        gap: 12px;
     }
-    /* Slideshow stays 16:9 */
+
+    .profile-pic {
+        width: 64px;
+        height: 64px;
+    }
+
+    .identity-name {
+        font-size: clamp(1.2rem, 4.5vw, 1.7rem);
+        line-height: 1.2;
+    }
+
+    .identity-alias {
+        font-size: 0.75em;
+    }
+
+    /* ----- Mood gallery ----- */
 
     .mood-gallery {
         margin-bottom: 18px;
@@ -1001,6 +1228,7 @@ footer {
 
         gap: 6px;
         padding: 2px 8px;
+
         font-size: 0.7rem;
     }
 
@@ -1008,46 +1236,15 @@ footer {
         font-size: 0.9rem;
     }
 
-    /* Profile */
-
-    /* ===== MOBILE PROFILE ===== */
-
-.header-profile {
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-}
-
-.profile-pic {
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-}
-
-.identity-name {
-    font-size: clamp(1.1rem, 4.5vw, 1.6rem);
-    margin: 0;
-}
-
-.identity-alias {
-    display: block;
-    font-size: 0.75em;
-}
-
-    /* Dashboard */
+    /* ----- Currently dashboard ----- */
 
     .currently-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+
         gap: 12px;
 
         max-width: 400px;
         margin: 20px auto;
-    }
-
-    .mini-player,
-    .working-widget,
-    .mini-calendar {
-        padding: 12px;
     }
 
     .working-widget img {
@@ -1056,15 +1253,15 @@ footer {
 
     .mini-calendar {
         grid-column: auto;
-        width: min(220px, 100%);
         justify-self: center;
+
+        width: min(220px, 100%);
     }
 
-    /* About page */
+    /* ----- About page ----- */
 
     .about-page {
         margin: 2rem auto;
-        padding: 0 0.5rem;
     }
 
     .about-page p {
@@ -1072,11 +1269,38 @@ footer {
         line-height: 1.7;
     }
 
-    /* Writeup page */
+    /* ----- Links page ----- */
+
+    .links-page {
+        margin: 2rem auto;
+    }
+
+    .social-link {
+        padding: 1rem 1.25rem;
+    }
+
+    /* ----- Notes archive ----- */
+
+    .notes-page {
+        margin: 2rem auto;
+    }
+
+    .note-entry h2 {
+        font-size: 1.25rem;
+    }
+
+    /* ----- Individual writeup ----- */
 
     .writeup-page {
         margin: 2rem auto;
-        padding: 0 0.5rem;
+    }
+
+    .writeup-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .writeup-header h1 {
+        font-size: clamp(1.7rem, 6vw, 2.2rem);
     }
 
     .writeup-content {
@@ -1084,71 +1308,79 @@ footer {
         line-height: 1.8;
     }
 
-    .writeup-header {
-        margin-bottom: 1.5rem;
+    .writeup-content blockquote {
+        padding: 0.8rem 1rem;
     }
+
+    /* ----- Project archive ----- */
+
+    .project-card {
+        padding: 1.2rem;
+    }
+
+    /* ----- Footer ----- */
+
+    footer {
+        margin-top: 28px;
+    }
+
 }
 
-/* ===== VERY SMALL SCREENS ===== */
 
-@media (max-width: 380px) {
+/* ===== SMALL MOBILE | UP TO 380px ===== */
+
+@media screen and (max-width: 380px) {
+
+    :root {
+        --page-gutter: 12px;
+    }
 
     nav {
         gap: 3px;
     }
 
     nav a {
+        padding: 5px 3px;
         font-size: 0.7rem;
-        padding: 4px;
     }
 
-    .header-titles h1 {
-        font-size: 1.2rem;
+    .theme-toggle {
+        width: 28px;
+        height: 28px;
     }
-}
-/* ===== IDENTITY ===== */
 
-.identity-name {
-    margin: 0;
-    font-size: clamp(1.5rem, 5vw, 2.4rem);
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -0.03em;
-}
+    .header-profile {
+        gap: 10px;
+    }
 
-.identity-alias {
-    display: block;
-    margin-top: 6px;
-
-    font-size: 0.65em;
-    font-weight: 400;
-    font-style: italic;
-    letter-spacing: 0;
-
-    color: var(--accent);
-}
-
-@media screen and (max-width: 600px) {
+    .profile-pic {
+        width: 56px;
+        height: 56px;
+    }
 
     .identity-name {
-        font-size: 24px;
-        line-height: 1.2;
-    }
-
-    .identity-alias {
-        font-size: 14px;
-        line-height: 1.4;
-    }
-
-    body {
-        font-size: 16px;
-        line-height: 1.65;
+        font-size: 1.15rem;
     }
 
 }
-.about-page,
-.links-page,
-.notes-page,
-.writeup-page {
-    padding: 0;
+
+
+/* ==================================================
+   19. ACCESSIBILITY | REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
 }
