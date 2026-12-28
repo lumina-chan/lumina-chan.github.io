@@ -1235,7 +1235,9 @@ footer {
         --widget-gap: 14px;
         --widget-padding: 14px;
     }
-
+   html {
+           font-size: 14px;
+       }
     body {
         font-size: 14px;
         line-height: 1.65;
