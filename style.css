@@ -151,8 +151,11 @@ nav a.active {
 /* ===== MAIN CONTENT ===== */
 
 main {
-    width: min(100% - 40px, 1000px);
+    width: 100%;
+    max-width: 1040px;
+
     margin: 40px auto;
+    padding: 0 24px;
 }
 
 /* ===== TYPOGRAPHY ===== */
@@ -951,30 +954,41 @@ footer {
 
 /* ===== MOBILE ===== */
 
-@media (max-width: 600px) {
+@media screen and (max-width: 600px) {
 
     nav {
-        gap: 6px;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 4px;
         padding: 8px 12px;
         min-height: 56px;
     }
 
     nav a {
-        font-size: 0.8rem;
-        padding: 5px;
+        font-size: clamp(0.7rem, 2.8vw, 0.9rem);
+        padding: 6px 4px;
+        white-space: nowrap;
     }
 
     .theme-toggle {
-        width: 34px;
-        height: 34px;
+        width: 30px;
+        height: 30px;
+
+        margin-left: 0;
+        flex-shrink: 0;
         font-size: 1rem;
     }
 
-    main {
-        width: calc(100% - 28px);
-        margin: 20px auto;
-    }
+}
 
+    main {
+    width: 100%;
+    margin: 24px auto;
+    padding: 0 18px;
+    }
     /* Slideshow stays 16:9 */
 
     .mood-gallery {
@@ -1131,9 +1145,10 @@ footer {
         line-height: 1.65;
     }
 
-    nav a {
-        font-size: 16px;
-        padding: 10px 12px;
-    }
-
+}
+.about-page,
+.links-page,
+.notes-page,
+.writeup-page {
+    padding: 0;
 }
